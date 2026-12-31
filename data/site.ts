@@ -116,31 +116,40 @@ export const company = {
   name: "Codeest",
   fullName: "Codeest Software Technologies",
   logo: { src: "/brand/codeest.png", width: 692, height: 112 },
-  work: "I work on TestGrad, a platform that tests people’s skills online and watches for cheating.",
-  award: "Emerging Talent Award",
+  website: "https://www.codeest.com/",
+  about:
+    "A software company in Kolhapur. It makes products for skill assessment, vehicle workshops, billing and sales, and also builds custom software and runs technology training.",
+  /** Shown in the Stack section as tools used at work. */
   tech: ["Angular", "TypeScript", "C#", ".NET", "SQL Server", "Azure", "MediaPipe"] as TechName[],
 };
 
-/**
- * Newest first, drawn like a Git history. "work" and "study" are the two branches: work
- * starts from study in 2025, and study ends when the degree does.
- */
-export const history: {
+/** Newest first. Mark the current job with `now`. */
+export const timeline: {
   when: string;
   title: string;
-  detail: string;
-  branch: "work" | "study";
+  place: string;
+  about: string;
   now?: boolean;
 }[] = [
-  { when: "Aug 2026 to now", title: "Software Developer", detail: "Codeest, Kolhapur", branch: "work", now: true },
-  { when: "Jul 2026", title: "Finished B.Tech", detail: "Computer Science, CGPA 8.65 / 10", branch: "study" },
-  { when: "Sep 2025 to Jul 2026", title: "Full Stack Developer Intern", detail: "Codeest, Kolhapur", branch: "work" },
-  { when: "Nov 2022", title: "Started B.Tech", detail: "KIT’s College of Engineering, Kolhapur", branch: "study" },
-];
-
-/** Three results from work. Each `picture` is drawn in components/ResultPicture.tsx */
-export const results: { value: string; label: string; picture: "alerts" | "signin" | "coverage" }[] = [
-  { value: "~45%", label: "fewer false cheating alerts in online exams", picture: "alerts" },
-  { value: "1 sign-in", label: "opens four separate apps", picture: "signin" },
-  { value: "60–70%", label: "more covered by automatic checks, proven in 120+ test sessions", picture: "coverage" },
+  {
+    when: "Aug 2026 – Present",
+    title: "Software Developer",
+    place: "Codeest Software Technologies",
+    about:
+      "Building and maintaining features in TestGrad, the company’s skill-assessment platform, across its Angular frontend, .NET APIs and SQL Server database.",
+    now: true,
+  },
+  {
+    when: "Sep 2025 – Jul 2026",
+    title: "Full Stack Developer Intern",
+    place: "Codeest Software Technologies",
+    about:
+      "Joined the TestGrad team in the final year of my degree, turning client requests into screens, APIs and database queries.",
+  },
+  {
+    when: "Nov 2022 – Jul 2026",
+    title: "B.Tech, Computer Science and Engineering",
+    place: "KIT’s College of Engineering, Kolhapur",
+    about: "Graduated with a CGPA of 8.65 out of 10.",
+  },
 ];
