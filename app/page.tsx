@@ -1,16 +1,16 @@
-import { Hero } from "@/components/Hero";
+import { Experience } from "@/components/experience/Experience";
+import { Hero } from "@/components/hero/Hero";
+import { ProjectsSection } from "@/components/projects/ProjectsSection";
 import { ScrollChoreography } from "@/components/ScrollChoreography";
-import { TechField } from "@/components/TechField";
-import { Timeline } from "@/components/Timeline";
-import { WorkDeck } from "@/components/WorkDeck";
+import { StackSection } from "@/components/StackSection";
 
 export default function HomePage() {
   return (
     <ScrollChoreography>
       <Hero />
-      <TechField />
-      <WorkDeck />
-      <Timeline />
+      <ProjectsSection />
+      <Experience />
+      <StackSection />
     </ScrollChoreography>
   );
 }

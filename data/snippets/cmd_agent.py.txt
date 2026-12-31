@@ -1,0 +1,10 @@
+_DANGEROUS = [
+    r'\bformat\b', r'\bdiskpart\b',
+    r'\brd\s+/s\s+/q\s+[a-zA-Z]:\\',
+    r'\brmdir\s+/s\s+/q\s+[a-zA-Z]:\\',
+    r'\bdel\s+/[sfSF].*\*',
+    r'del\s+.*C:\\Windows',
+]
+
+def _is_dangerous(self, cmd):
+    return any(re.search(p, cmd, re.IGNORECASE) for p in self._DANGEROUS)

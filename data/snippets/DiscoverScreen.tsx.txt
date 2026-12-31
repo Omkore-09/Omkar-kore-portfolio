@@ -1,0 +1,21 @@
+const handleFetchImage = async () =>{
+  try {
+    setLoading(true)
+    const response = await api.get("/discover-image", {
+      params :{
+        page,
+      }
+    });
+    if(page==1){
+      setImages(response.data.images)
+    }else{
+      setImages((prevImages)=>[...prevImages,...response.data.images]);
+    }
+    let isNextPage = response.data.totalPages > response.data.currentPage? true: false
+    setHasNextPage(isNextPage)
+    setLoading(false)
+  } catch (error) {
+    ToastAndroid.show("Something went wrong", ToastAndroid.SHORT)
+    setLoading(false)
+  }
+}

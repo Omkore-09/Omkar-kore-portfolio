@@ -11,7 +11,7 @@ import {
 } from "@/lib/pageTransition";
 
 type TransitionLinkProps = Omit<ComponentProps<typeof Link>, "href" | "onNavigate"> & {
-  /** Internal path, with or without a hash: "/", "/projects/relay-desk", "/#work". */
+  /** Internal path, with or without a hash: "/", "/projects/filekosh", "/#projects". */
   href: string;
   /** "y" (default) between levels, "x" between siblings. */
   axis?: BlurAxis;

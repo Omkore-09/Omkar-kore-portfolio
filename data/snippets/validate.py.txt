@@ -1,0 +1,15 @@
+schema = f"scratch_{uuid.uuid4().hex[:8]}"
+with psycopg.connect(SUPABASE_DB_URL, connect_timeout=15) as conn:
+    with conn.transaction():
+        conn.execute(f"create schema {schema}")
+        conn.execute(f"set local search_path to {schema}")
+        try:
+            conn.execute(files["schema.sql"])
+            errors += check_fidelity(conn, schema, state["parsed_diagram"])
+        except psycopg.OperationalError:
+            raise  # connection or config problem: the model can't fix this
+        except psycopg.Error as e:
+            errors.append(f"schema.sql SQL error: {e}")
+        raise psycopg.Rollback()  # nothing is ever kept
+
+return {"errors": errors}

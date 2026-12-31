@@ -5,75 +5,142 @@
 
 export const site = {
   name: "Omkar Kore",
+  role: "Software developer at Codeest, Kolhapur.",
   positioning: "I build full-stack apps and AI agents.",
   email: "omkarkore92@gmail.com",
   github: "https://github.com/Omkore-09",
   linkedin: "https://www.linkedin.com/in/omkarkore09/",
 } as const;
 
-export const techGroups = ["Languages", "Frontend", "Backend", "Data", "AI", "Tools"] as const;
-export type TechGroup = (typeof techGroups)[number];
+/**
+ * Projects that take turns on the 3D laptop, and the one on the phone. Each needs a
+ * picture in /public/screens: laptop-<slug>.webp (1280 x 800) or phone-<slug>.webp.
+ */
+export const heroScreens = [
+  "night-release",
+  "whiteboard-to-code",
+  "alumniconnect",
+  "airbnb-clone",
+  "shabdhantar",
+];
+export const heroPhone = "filekosh";
 
-export interface Tech {
-  name: string;
-  /** File name in /public/tech, without .svg */
-  icon: string;
-  group: TechGroup;
-  /**
-   * Where the tile floats in the hero before it drops into the grid: x and y as
-   * fractions of the hero, plus a tilt in degrees. Leave out to start in the grid.
-   */
-  float?: { x: number; y: number; tilt: number };
+/** Each icon is a file in /public/tech, without .svg */
+export const stack = [
+  {
+    group: "Languages",
+    tools: [
+      { name: "C#", icon: "csharp" },
+      { name: "TypeScript", icon: "typescript" },
+      { name: "JavaScript", icon: "javascript" },
+      { name: "Python", icon: "python" },
+      { name: "Java", icon: "java" },
+      { name: "Kotlin", icon: "kotlin" },
+      { name: "C++", icon: "cplusplus" },
+    ],
+  },
+  {
+    group: "Web and mobile",
+    tools: [
+      { name: "Angular", icon: "angular" },
+      { name: "React", icon: "react" },
+      { name: "React Native", icon: "react" },
+      { name: "Expo", icon: "expo" },
+      { name: "Three.js", icon: "threejs" },
+      { name: "Tailwind", icon: "tailwindcss" },
+      { name: "Bootstrap", icon: "bootstrap" },
+      { name: "HTML", icon: "html5" },
+      { name: "CSS", icon: "css3" },
+    ],
+  },
+  {
+    group: "Backend",
+    tools: [
+      { name: ".NET", icon: "dotnet" },
+      { name: "FastAPI", icon: "fastapi" },
+      { name: "Node.js", icon: "nodejs" },
+      { name: "Express", icon: "express" },
+      { name: "Spring Boot", icon: "spring" },
+      { name: "EJS", icon: "ejs" },
+      { name: "WebRTC", icon: "webrtc" },
+    ],
+  },
+  {
+    group: "Data",
+    tools: [
+      { name: "SQL Server", icon: "sqlserver" },
+      { name: "PostgreSQL", icon: "postgresql" },
+      { name: "MongoDB", icon: "mongodb" },
+      { name: "Redis", icon: "redis" },
+      { name: "Supabase", icon: "supabase" },
+      { name: "Pandas", icon: "pandas" },
+      { name: "NumPy", icon: "numpy" },
+    ],
+  },
+  {
+    group: "AI",
+    tools: [
+      { name: "LangGraph", icon: "langgraph" },
+      { name: "LangChain", icon: "langchain" },
+      { name: "Mistral AI", icon: "mistralai" },
+      { name: "TensorFlow", icon: "tensorflow" },
+      { name: "Keras", icon: "keras" },
+      { name: "OpenCV", icon: "opencv" },
+      { name: "MediaPipe", icon: "mediapipe" },
+      { name: "Streamlit", icon: "streamlit" },
+    ],
+  },
+  {
+    group: "Cloud and tools",
+    tools: [
+      { name: "Azure", icon: "azure" },
+      { name: "Azure DevOps", icon: "azuredevops" },
+      { name: "Docker", icon: "docker" },
+      { name: "Git", icon: "git" },
+      { name: "GitHub", icon: "github" },
+      { name: "Postman", icon: "postman" },
+      { name: "Cloudinary", icon: "cloudinary" },
+      { name: "Mapbox", icon: "mapbox" },
+    ],
+  },
+] as const;
+
+export type TechName = (typeof stack)[number]["tools"][number]["name"];
+
+export function techIcon(name: TechName): string {
+  const tool = stack.flatMap((group) => [...group.tools]).find((item) => item.name === name);
+  return `/tech/${tool?.icon ?? "github"}.svg`;
 }
 
-export const tech: Tech[] = [
-  { name: "C#", icon: "csharp", group: "Languages", float: { x: 0.085, y: 0.21, tilt: -14 } },
-  { name: "TypeScript", icon: "typescript", group: "Languages", float: { x: 0.925, y: 0.24, tilt: 12 } },
-  { name: "JavaScript", icon: "javascript", group: "Languages" },
-  { name: "Python", icon: "python", group: "Languages", float: { x: 0.4, y: 0.17, tilt: 9 } },
-  { name: "Java", icon: "java", group: "Languages" },
-  { name: "C++", icon: "cplusplus", group: "Languages" },
-  { name: "Angular", icon: "angular", group: "Frontend", float: { x: 0.73, y: 0.15, tilt: -8 } },
-  { name: "React", icon: "react", group: "Frontend", float: { x: 0.95, y: 0.7, tilt: -11 } },
-  { name: "HTML", icon: "html5", group: "Frontend" },
-  { name: "CSS", icon: "css3", group: "Frontend" },
-  { name: "Tailwind", icon: "tailwindcss", group: "Frontend" },
-  { name: "Bootstrap", icon: "bootstrap", group: "Frontend" },
-  { name: ".NET", icon: "dotnet", group: "Backend", float: { x: 0.045, y: 0.66, tilt: 10 } },
-  { name: "FastAPI", icon: "fastapi", group: "Backend" },
-  { name: "Node.js", icon: "nodejs", group: "Backend" },
-  { name: "Express", icon: "express", group: "Backend" },
-  { name: "Spring", icon: "spring", group: "Backend" },
-  { name: "SQL Server", icon: "sqlserver", group: "Data" },
-  { name: "PostgreSQL", icon: "postgresql", group: "Data", float: { x: 0.29, y: 0.76, tilt: -7 } },
-  { name: "MongoDB", icon: "mongodb", group: "Data" },
-  { name: "Redis", icon: "redis", group: "Data" },
-  { name: "LangGraph", icon: "langgraph", group: "AI", float: { x: 0.52, y: 0.8, tilt: 13 } },
-  { name: "LangChain", icon: "langchain", group: "AI" },
-  { name: "TensorFlow", icon: "tensorflow", group: "AI" },
-  { name: "Keras", icon: "keras", group: "AI" },
-  { name: "OpenCV", icon: "opencv", group: "AI" },
-  { name: "MediaPipe", icon: "mediapipe", group: "AI" },
-  { name: "Azure", icon: "azure", group: "Tools", float: { x: 0.74, y: 0.77, tilt: 6 } },
-  { name: "Docker", icon: "docker", group: "Tools" },
-  { name: "Git", icon: "git", group: "Tools" },
-  { name: "GitHub", icon: "github", group: "Tools" },
-  { name: "Azure DevOps", icon: "azuredevops", group: "Tools" },
-  { name: "Postman", icon: "postman", group: "Tools" },
-];
-
-/** Bars on the timeline. Months are "YYYY-MM"; leave `end` out for "now". */
-export const timeline = {
-  study: { title: "B.Tech, Computer Science", place: "KIT, Kolhapur", start: "2022-11", end: "2026-07" },
-  intern: { title: "Full-stack intern", place: "Codeest", start: "2025-09", end: "2026-07" },
-  work: { title: "Software developer", place: "Codeest", start: "2026-08" },
+export const company = {
+  name: "Codeest",
+  fullName: "Codeest Software Technologies",
+  logo: { src: "/brand/codeest.png", width: 692, height: 112 },
+  work: "I work on TestGrad, a platform that tests people’s skills online and watches for cheating.",
+  award: "Emerging Talent Award",
+  tech: ["Angular", "TypeScript", "C#", ".NET", "SQL Server", "Azure", "MediaPipe"] as TechName[],
 };
 
-/** Three results from work, each a number and a handful of words. */
-export const results = [
-  { value: "~45%", label: "fewer false alerts in exam proctoring" },
-  { value: "60–70%", label: "more automated proctoring coverage" },
-  { value: "4 apps", label: "behind one sign-in" },
+/**
+ * Newest first, drawn like a Git history. "work" and "study" are the two branches: work
+ * starts from study in 2025, and study ends when the degree does.
+ */
+export const history: {
+  when: string;
+  title: string;
+  detail: string;
+  branch: "work" | "study";
+  now?: boolean;
+}[] = [
+  { when: "Aug 2026 to now", title: "Software Developer", detail: "Codeest, Kolhapur", branch: "work", now: true },
+  { when: "Jul 2026", title: "Finished B.Tech", detail: "Computer Science, CGPA 8.65 / 10", branch: "study" },
+  { when: "Sep 2025 to Jul 2026", title: "Full Stack Developer Intern", detail: "Codeest, Kolhapur", branch: "work" },
+  { when: "Nov 2022", title: "Started B.Tech", detail: "KIT’s College of Engineering, Kolhapur", branch: "study" },
 ];
 
-export const highlights = ["Emerging Talent Award, Codeest", "CGPA 8.65 / 10"];
+/** Three results from work. Each `picture` is drawn in components/ResultPicture.tsx */
+export const results: { value: string; label: string; picture: "alerts" | "signin" | "coverage" }[] = [
+  { value: "~45%", label: "fewer false cheating alerts in online exams", picture: "alerts" },
+  { value: "1 sign-in", label: "opens four separate apps", picture: "signin" },
+  { value: "60–70%", label: "more covered by automatic checks, proven in 120+ test sessions", picture: "coverage" },
+];

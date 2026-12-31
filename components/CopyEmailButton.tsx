@@ -45,7 +45,7 @@ export function CopyEmailButton({ label = "Copy email", className = "" }: CopyEm
   return (
     <button type="button" onClick={copy} className={`button ${className || "glass"}`}>
       {copied ? (
-        <Check aria-hidden="true" className="size-4 text-mint" />
+        <Check aria-hidden="true" className="size-4" />
       ) : (
         <Copy aria-hidden="true" className="size-4" />
       )}

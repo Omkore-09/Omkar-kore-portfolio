@@ -16,14 +16,17 @@ export function SiteHeader() {
           {initials(site.name)}
         </TransitionLink>
         <nav aria-label="Main" className="flex">
-          <TransitionLink href="/#stack" className="nav-link">
-            Toolbox
-          </TransitionLink>
-          <TransitionLink href="/#work" className="nav-link">
-            Work
+          <TransitionLink href="/#projects" className="nav-link">
+            Projects
           </TransitionLink>
           <TransitionLink href="/#experience" className="nav-link">
             Experience
+          </TransitionLink>
+          <TransitionLink href="/#stack" className="nav-link">
+            Stack
+          </TransitionLink>
+          <TransitionLink href="#contact" className="nav-link max-sm:hidden">
+            Contact
           </TransitionLink>
         </nav>
       </div>

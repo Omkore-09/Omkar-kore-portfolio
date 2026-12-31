@@ -7,8 +7,8 @@ export default function NotFound() {
       <p className="mt-4 max-w-[46ch] text-muted">
         The address may have changed. Every project is on the home page.
       </p>
-      <TransitionLink href="/#work" className="button button-ink mt-8">
-        See my work
+      <TransitionLink href="/#projects" className="button button-primary mt-8">
+        See projects
       </TransitionLink>
     </section>
   );

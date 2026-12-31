@@ -16,25 +16,35 @@ Open http://localhost:3000.
 `npm install` already covers everything. To add the same packages to another Next.js project:
 
 ```bash
-npm install gsap three @react-three/fiber @react-three/drei lucide-react
+npm install gsap three @react-three/fiber @react-three/drei lucide-react shiki
 npm install -D @types/three
 ```
+
+## Before you publish
+
+- **Airbnb Clone** links to a GitHub repository that still contains its `.env` file. Change those
+  keys and remove the file first.
+- In `data/projects.ts`, search for `CHECK` and `year:` to find the lines that need your
+  confirmation.
 
 ## Change the content
 
 | What | Where |
 |---|---|
-| Name, one-line pitch, email, links | `data/site.ts` |
-| Tools and their icons, timeline, results | `data/site.ts` |
-| Projects and case studies | `data/projects.ts` |
-| The five glass colours | `lib/glass.ts`, and the same names in `app/globals.css` |
-| Position and shape of the hero glass | `lib/glass.ts` |
+| Name, one line, email, links | `data/site.ts` |
+| Company, dates, results | `data/site.ts` |
+| Tools and their icons | `stack` in `data/site.ts` |
+| Projects, diagrams, links | `data/projects.ts` |
+| Code excerpts | `data/snippets` |
+| Which projects play on the laptop | `heroScreens` in `data/site.ts` |
 
-**Add a tool:** save its SVG in `public/tech` and add a line to `tech` in `data/site.ts`. Give it a
-`float` position if it should start in the hero.
+**Add a screenshot:** save it in `public/screens` and add it to that project's `screens`. EasyCart
+and Pomegranate Disease Detection don't have one yet, so they open on their diagram.
 
-In `data/projects.ts`, search for `CHECK` and `year:` to find the lines that still need your
-confirmation.
+**Change a link:** edit `links` in `data/projects.ts`. When EasyCart is back online, add
+`{ label: "Open the store", href: "https://…", kind: "live" }` above its GitHub link.
+
+**Add a tool:** save its SVG in `public/tech` and add a line to `stack`.
 
 ## Put it online
 
@@ -49,42 +59,44 @@ command `npm start`. Set `NEXT_PUBLIC_SITE_URL` to your address so link previews
 
 ```
 app/
-  layout.tsx                 fonts, blur filter, header, #page-shell
-  page.tsx                   home page
-  projects/[slug]/page.tsx   case studies, built ahead of time
+  layout.tsx                  fonts, blur filter, header, #page-shell
+  page.tsx                    home page
+  projects/[slug]/page.tsx    project pages, built ahead of time
 components/
-  Hero.tsx                   the name, one line and two buttons
-  HeroCanvas.tsx             decides between CSS glass and live glass
-  HeroScene.tsx              the live glass (all three.js code is in this file)
-  GlassStill.tsx             the CSS glass, for phones and reduced motion
-  TechField.tsx              icon tiles that fall from the hero into the grid
-  WorkDeck.tsx               stacking project cards
-  demos/                     the animated picture for each project
-  Timeline.tsx               study, internship and job as overlapping glass
-  SystemDrawing.tsx          case-study layers, generated from `layers`
-  MotionBlurFilter.tsx       the hidden SVG filter
-  TransitionLink.tsx         internal links that play the transition
-  ScrollChoreography.tsx     shared scroll motion
+  hero/
+    Hero.tsx                  the name, one line and two buttons
+    HeroStage.tsx             chooses the live laptop or the still picture
+    LaptopScene.tsx           the 3D laptop and phone (all three.js code is here)
+    keyboard.ts               where each key sits
+  projects/
+    ProjectsSection.tsx       prepares every project on the server
+    Workspace.tsx             the list, the window and its tabs
+    ScreenView, FlowDiagram, CodeView, TerminalReplay
+  experience/
+    Experience.tsx            company panel and the dates drawn like a Git history
+    ResultPicture.tsx         the three small drawings
+  StackSection.tsx            tools, and where each one was used
+  MotionBlurFilter.tsx        the hidden SVG filter
+  TransitionLink.tsx          internal links that play the transition
+  ScrollChoreography.tsx      shared scroll motion
 lib/
-  glass.ts                   hero shapes, shared by the live and CSS versions
-  glassShader.ts             the glass itself: refraction, tint, edges, light
-  pageTransition.ts          runBlurPageTransition()
+  pageTransition.ts           runBlurPageTransition()
+  snippets.ts                 colours the code excerpts at build time
 data/
-  projects.ts, site.ts       all content
+  projects.ts, site.ts        all content
 ```
 
-### Speed
+### Things to know
 
-The hero is one shader pass, and it stops when it scrolls out of view. If a computer can't keep up,
-it draws fewer pixels, then switches to the CSS glass. Phones never download three.js.
+- Typing on your keyboard presses the same keys on the laptop.
+- The laptop stops drawing when it scrolls out of view, and draws fewer pixels on slow computers.
+  Phones, reduced motion and browsers without WebGL get a still picture and never download three.js.
+- `public/screens/hero-still.webp` and `app/opengraph-image.jpg` are pictures of the laptop. Replace
+  them if you change what it shows first.
+- The Shabdhantar screenshot shows sample data.
 
-### Page transitions
+### Credits
 
-Use `<TransitionLink href="...">` for internal links. Add `axis="x"` when moving between siblings;
-the "Next" project link does this. The default, `"y"`, is for moving between levels.
-
-## Credits
-
-Technology icons come from [Devicon](https://devicon.dev) (MIT) and
-[Simple Icons](https://simpleicons.org) (CC0). The logos belong to their owners. Fonts are Kumbh Sans
-and JetBrains Mono, both under the SIL Open Font License.
+Tool icons: [devicon](https://devicon.dev) (MIT) and [Simple Icons](https://simpleicons.org) (CC0).
+Fonts: Archivo and JetBrains Mono (OFL). Licence texts are next to the files. Logos belong to their
+owners.

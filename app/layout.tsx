@@ -9,10 +9,12 @@ import { SHELL_ID } from "@/lib/filterIds";
 import "./globals.css";
 
 // Bundled with the project, so a build never depends on a font server.
-const kumbhSans = localFont({
-  src: "./fonts/KumbhSans-Variable.woff2",
-  variable: "--font-kumbh-sans",
+// Archivo carries a width axis as well as weight: headings open out, labels stay normal.
+const archivo = localFont({
+  src: "./fonts/archivo-variable.woff2",
+  variable: "--font-archivo",
   weight: "100 900",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
 });
 
 const jetbrainsMono = localFont({
@@ -46,7 +48,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${kumbhSans.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${archivo.variable} ${jetbrainsMono.variable}`}>
       <body>
         <MotionBlurFilter id="directional-blur" />
         <RouteSignal />
