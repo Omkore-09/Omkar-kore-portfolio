@@ -538,7 +538,6 @@ export const projects: Project[] = [
       { value: "3", label: "checks before anyone can edit a listing" },
       { value: "2", label: "outside services: photos and maps" },
     ],
-    // This repository still contains its .env file. Change those keys before you publish.
     links: [{ label: "GitHub", href: "https://github.com/Omkore-09/Airbnb", kind: "code" }],
   },
   {
